@@ -1,0 +1,82 @@
+[
+  {
+    "review": "The packaging was good, and delivery arrived two days earlier than expected. The product works as described, although the build quality feels average. I would have preferred a longer warranty.",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 71.67,
+    "cg_probability": 28.33,
+    "or_probability": 71.67,
+    "created_at": "23 Dec 2026, 07:09 PM"
+  },
+  {
+    "review": "Best purchase of my life!!! I have never seen such an incredible product. Five stars are not enough. The quality is unbelievable and the price is unbeatable. Highly recommended!!!",
+    "label": "CG",
+    "classification": "Computer Generated",
+    "description": "Potentially fake / computer-generated review",
+    "confidence": 64.63,
+    "cg_probability": 64.63,
+    "or_probability": 35.37,
+    "created_at": "23 Dec 2026, 07:08 PM"
+  },
+  {
+    "review": "I purchased these headphones last month. The sound quality is good, and the battery lasts around 8 hours. However, the ear cushions become uncomfortable after long use. Overall, a decent product for this price.",
+    "label": "CG",
+    "classification": "Computer Generated",
+    "description": "Potentially fake / computer-generated review",
+    "confidence": 59.0,
+    "cg_probability": 59.0,
+    "or_probability": 41.0,
+    "created_at": "23 Dec 2026, 07:07 PM"
+  },
+  {
+    "review": "Wow wow wow!!! I love this product so much. It is perfect in every way. Amazing experience, fantastic quality, best product in the entire market. Must buy now!!!",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 51.39,
+    "cg_probability": 48.61,
+    "or_probability": 51.39,
+    "created_at": "23 Dec 2026, 07:07 PM"
+  },
+  {
+    "review": "This is the most amazing product ever! Best quality, best price, unbelievable performance. Everyone must buy this product. 100% recommended. Don't miss this golden opportunity!",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 68.78,
+    "cg_probability": 31.22,
+    "or_probability": 68.78,
+    "created_at": "23 Dec 2026, 07:07 PM"
+  },
+  {
+    "review": "I have been using this product for two weeks. The battery backup is decent and the sound quality is good. However, the charging time is slightly longer than expected. Overall, it is worth the price.",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 73.72,
+    "cg_probability": 26.28,
+    "or_probability": 73.72,
+    "created_at": "23 Dec 2026, 07:06 PM"
+  },
+  {
+    "review": "I have been using this product for two weeks. The battery backup is decent and the sound quality is good. However, the charging time is slightly longer than expected. Overall, it is worth the price.",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 73.72,
+    "cg_probability": 26.28,
+    "or_probability": 73.72,
+    "created_at": "23 Dec 2026, 07:06 PM"
+  },
+  {
+    "review": "This is the best product ever! I absolutely love it. Amazing quality, amazing price, amazing performance. Everyone should buy this product. Don't think twice, just purchase it now. Five stars!",
+    "label": "OR",
+    "classification": "Original",
+    "description": "Predicted as an original review",
+    "confidence": 54.85,
+    "cg_probability": 45.15,
+    "or_probability": 54.85,
+    "created_at": "23 Dec 2026, 07:04 PM"
+  }
+]

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewLens | Fake Review Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">R</span><span>Review<span class="brand-light">Lens</span><small>AI REVIEW INTELLIGENCE</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#dashboard" data-section="dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#checker" data-section="checker"><span>⌕</span> Review checker</a>
+      <a class="nav-link" href="#analytics" data-section="analytics"><span>◫</span> Analytics</a>
+      <a class="nav-link" href="#history" data-section="history"><span>◷</span> History</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="model-status"><span class="pulse"></span><div><b>ML model active</b><small>Logistic Regression · TF-IDF</small></div></div><div class="profile"><div class="avatar">ML</div><div><b>Review Analyzer</b><small>Local workspace</small></div></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">INTELLIGENT REVIEW ANALYSIS</div><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="live-pill"><i></i> System online</span><div class="top-avatar">RA</div></div></header>
+    <section id="dashboard" class="page-section">
+      <div class="welcome-row"><div><h2>Know what’s <span>real.</span></h2><p>Analyze product reviews with your trained machine learning model.</p></div><button class="primary-btn" onclick="showSection('checker')">＋ Analyze a review <span>→</span></button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total reviews checked</span><span class="stat-icon blue">⌕</span></div><strong id="total-count">0</strong><small>Reviews analyzed in this app</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Computer generated</span><span class="stat-icon orange">⚑</span></div><strong id="cg-count">0</strong><small>Predicted as potentially fake</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Original reviews</span><span class="stat-icon green">✓</span></div><strong id="or-count">0</strong><small>Predicted as original</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Model accuracy</span><span class="stat-icon purple">◎</span></div><strong>88.49%</strong><small>Notebook test-set accuracy</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Prediction overview</h3><p>Distribution of reviews checked in this session</p></div><span class="mini-tag">LIVE DATA</span></div><div class="chart-wrap"><canvas id="overviewChart"></canvas><div class="chart-center"><b id="chart-total">0</b><small>Total</small></div></div><div class="legend-row"><span><i class="dot orange-dot"></i> Computer generated</span><span><i class="dot green-dot"></i> Original</span></div></article>
+        <article class="panel insight-panel"><div class="panel-heading"><div><h3>Your ML model</h3><p>Training configuration</p></div><span class="model-chip">ACTIVE</span></div><div class="model-name"><div class="model-symbol">ML</div><div><b>Logistic Regression</b><small>Text classification pipeline</small></div></div><div class="detail-list"><div><span>Feature extraction</span><b>TF-IDF</b></div><div><span>Max features</span><b>15,000</b></div><div><span>N-gram range</span><b>(1, 2)</b></div><div><span>Training samples</span><b>40,431</b></div><div><span>Test split</span><b>20%</b></div></div><div class="note-box">Predictions are generated using your uploaded <b>fake_revew_model.pkl</b> model.</div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Your latest review predictions</p></div><button class="text-btn" onclick="showSection('history')">View all →</button></div><div class="table-scroll"><table><thead><tr><th>REVIEW</th><th>RESULT</th><th>CONFIDENCE</th><th>TIME</th></tr></thead><tbody id="recent-body"><tr><td colspan="4" class="empty">No reviews analyzed yet. Start by checking a review.</td></tr></tbody></table></div></article>
+    </section>
+    <section id="checker" class="page-section hidden">
+      <div class="section-intro"><div><div class="eyebrow">AI-POWERED CLASSIFICATION</div><h2>Review checker</h2><p>Paste a product review below. Your trained model will classify it as CG or OR.</p></div></div>
+      <div class="checker-layout"><article class="panel checker-panel"><div class="panel-heading"><div><h3>Analyze a product review</h3><p>Enter the review text you want to verify.</p></div><span class="step-badge">01 / INPUT</span></div><label for="review-input">REVIEW TEXT</label><textarea id="review-input" maxlength="5000" placeholder="Paste a product review here... For example: The product quality is excellent and delivery was very fast."></textarea><div class="textarea-footer"><span id="char-count">0 / 5000 characters</span><button class="clear-btn" id="clear-btn">Clear text</button></div><button class="primary-btn analyze-btn" id="analyze-btn"><span class="btn-label">Analyze review</span><span>→</span></button><p class="privacy-note">Your review is processed by the local Flask app and saved in local prediction history.</p></article>
+      <article class="panel result-panel" id="result-panel"><div class="result-placeholder"><div class="placeholder-icon">✳</div><h3>Ready to analyze</h3><p>Your prediction will appear here with the model's confidence score.</p><div class="placeholder-line"></div><div class="placeholder-line short"></div></div></article></div>
+      <div class="disclaimer"> <b>Note:</b> Model confidence is not a guarantee that a review is genuinely fake or original. It reflects the model's predicted class probability.</div>
+    </section>
+    <section id="analytics" class="page-section hidden"><div class="section-intro"><div><div class="eyebrow">MODEL OUTPUTS</div><h2>Analytics</h2><p>Explore the distribution of predictions made by this website.</p></div></div><div class="stat-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Analyzed reviews</span><span class="stat-icon blue">⌕</span></div><strong id="analytics-total">0</strong></article><article class="stat-card"><div class="stat-top"><span>CG predictions</span><span class="stat-icon orange">⚑</span></div><strong id="analytics-cg">0</strong></article><article class="stat-card"><div class="stat-top"><span>OR predictions</span><span class="stat-icon green">✓</span></div><strong id="analytics-or">0</strong></article></div><article class="panel analytics-panel"><div class="panel-heading"><div><h3>CG vs Original predictions</h3><p>Based on reviews checked through this app</p></div></div><div class="bar-chart-wrap"><canvas id="analyticsChart"></canvas></div></article></section>
+    <section id="history" class="page-section hidden"><div class="section-intro"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Prediction history</h2><p>All reviews checked through this website are listed here.</p></div><button class="secondary-btn" onclick="loadDashboard()">↻ Refresh</button></div><article class="panel history-panel"><div class="table-scroll"><table><thead><tr><th>REVIEW</th><th>CLASSIFICATION</th><th>CG PROBABILITY</th><th>OR PROBABILITY</th><th>DATE</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty">No prediction history yet.</td></tr></tbody></table></div></article></section>
+    <footer>ReviewLens <span>·</span> Built with your trained ML pipeline <span class="footer-right">Logistic Regression + TF-IDF</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
